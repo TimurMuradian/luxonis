@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/form";
 
 
-const createFormSchema = (allowedVariants: string[]) =>
+const createFormSchema = (allowedVariants: readonly [Variant, ...Variant[]]) =>
     z.object({
         firstName: z
             .string()
@@ -49,11 +49,7 @@ const createFormSchema = (allowedVariants: string[]) =>
             .min(9, "Phone number must be at least 9 characters")
             .regex(/^\+?\d{9,15}$/, "Please enter a valid phone number"),
 
-        variant: z
-            .string()
-            .refine((value) => allowedVariants.includes(value), {
-                message: "Please select a product variant",
-            }),
+        variant: z.enum(allowedVariants),
     });
 
 
@@ -65,9 +61,9 @@ export default function OrderFormSheet() {
     const [isSuccess, setIsSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const allowedVariants = variants.map((v) => v.value);
+    const allowedVariants = variants.map((v) => v.value) as Variant[];
 
-    const formSchema = createFormSchema(allowedVariants);
+    const formSchema = createFormSchema(allowedVariants as [Variant, ...Variant[]]);
 
     const form = useForm<FormValues>({
         resolver: zodResolver(formSchema),
