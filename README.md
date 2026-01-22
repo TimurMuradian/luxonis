@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Luxonis OAK-4 D - AI Vision Platform Landing Page
 
-## Getting Started
 
-First, run the development server:
+Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Framework: Next.js 16+
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Language: TypeScript
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Styling: Tailwind CSS v4 & shadcn/ui
 
-## Learn More
+Animations: Framer Motion
 
-To learn more about Next.js, take a look at the following resources:
+Carousel: Embla Carousel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Forms: React Hook Form with Zod validation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+State Management: React Context API + LocalStorage persistence
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Features & Implementation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+Architecture
+
+The page is organized into a modular structure for maintainability:
+
+Header & Footer: Global navigation and brand presence.
+
+Hero Section: High-impact video background with staggered text entrance.
+
+Where To Use: Interactive list of areas of product application.
+
+Key Features: Interactive carousel synced with video playback and typing effects.
+
+Technical Specifications: A variant-based comparison system (Auto/Fixed/Wide) with a deep-zoom image gallery.
+
+Getting Started: Scroll-linked "card stacking" animation using useScroll and useTransform.
+
+Why Choosing: Animated headline and cards with key product benefits.
+
+Order Form: A robust checkout simulation with real-time validation (Zod) and variant-aware pricing.
+
+
+Performance & Optimization Notes
+
+React Compiler
+
+Please note that manual memoization (useMemo, useCallback) has been intentionally omitted in several places. This project is built using the latest React version with the React Compiler (React Forget), which automatically optimizes re-renders.
+
+Note: While the compiler handles most cases, manual memoization can be added if specific edge-case performance bottlenecks are identified.
+
+Future Improvements
+
+Library Overhead: To achieve even higher performance scores, complex effects (like scroll-driven animations) and carousels could be rewritten in "vanilla" JS/CSS rather than using Framer Motion or Embla. However, the current approach was chosen to ensure rapid development and high-quality UI/UX.
+
+Image/Video Optimization: Further optimization of assets (bitrate tuning for 4K video, AVIF conversion) and more aggressive code-splitting for below-the-fold sections are possible given additional development time.
